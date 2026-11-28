@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Müzik Odam</title>
+<style>
+:root {
+  --black: #090909;
+  --panel: #141414;
+  --panel2: #1b1b1b;
+  --gold: #d5ad55;
+  --gold2: #f0d28b;
+  --white: #f5f5f5;
+  --muted: #999;
+  --border: #30291d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 235px;
+  background: #0d0d0d;
+  border-right: 1px solid #242018;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+  margin: 5px 8px 45px;
+  letter-spacing: 1px;
+}
+.logo span { color: white; }
+.menu-title {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 0 10px 14px;
+}
+.nav {
+  display: grid;
+  gap: 8px;
+}
+.nav button {
+  background: transparent;
+  color: #aaa;
+  border: 0;
+  padding: 14px;
+  border-radius: 9px;
+  text-align: left;
+}
+.nav button:hover, .nav button.active {
+  background: #282116;
+  color: var(--gold2);
+}
+.side-note {
+  margin-top: auto;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.7;
+  border-top: 1px solid #29251e;
+  padding: 18px 8px 0;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 26px 38px 50px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+.topbar small { color: var(--muted); }
+.user {
+  border: 1px solid var(--border);
+  padding: 10px 15px;
+  border-radius: 30px;
+  color: var(--gold2);
+}
+.view { display: none; }
+.view.active { display: block; }
+.hero {
+  min-height: 290px;
+  border: 1px solid #725a2d;
+  border-radius: 18px;
+  padding: 48px;
+  background:
+    radial-gradient(ellipse at 85% 20%, #59451e55, transparent 40%),
+    linear-gradient(120deg, #19150f, #090909 70%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 5vw, 55px);
+  margin: 18px 0;
+}
+h1 em { color: var(--gold2); }
+.hero p { color: #aaa; line-height: 1.7; max-width: 480px; }
+.hero-symbol {
+  font-size: 110px;
+  color: #b18a3d;
+  opacity: .8;
+  padding: 20px;
+}
+.button {
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #111;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.button:hover { background: var(--gold2); }
+.button.secondary {
+  background: transparent;
+  color: var(--gold2);
+}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 38px 0 18px;
+}
+h2 { font-size: 23px; }
+.muted { color: var(--muted); font-size: 13px; }
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.room-card {
+  background: var(--panel);
+  border: 1px solid #332b1e;
+  border-radius: 13px;
+  padding: 21px;
+}
+.room-card h3 { margin-top: 0; }
+.room-card p { color: var(--muted); font-size: 13px; }
+.room-card .code { color: var(--gold2); letter-spacing: 2px; }
+.room-card button { margin-top: 13px; }
+.empty {
+  padding: 45px 20px;
+  text-align: center;
+  color: #888;
+  border: 1px dashed #3b3326;
+  border-radius: 12px;
+}
+.page-title { font-size: 35px; }
+.page-description { color: var(--muted); }
+.panel {
+  background: var(--panel);
+  border: 1px solid #342c20;
+  border-radius: 13px;
+  padding: 24px;
+  margin-top: 20px;
+}
+.form-row { margin: 17px 0; }
+label { display: block; margin-bottom: 9px; color: #ccc; }
+input, select {
+  width: 100%;
+  background: #090909;
+  color: white;
+  border: 1px solid #57462a;
+  border-radius: 8px;
+  padding: 13px;
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--gold); }
+.room-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #30291e;
+}
+.track-icon {
+  background: #292116;
+  color: var(--gold);
+  padding: 12px;
+  border-radius: 8px;
+}
+.track-info { flex: 1; }
+.track-info small { color: var(--muted); display: block; margin-top: 5px; }
+.track button {
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+}
+.chat-message {
+  background: #211d16;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #252016;
+  color: var(--gold2);
+  border: 1px solid var(--gold);
+  padding: 13px 20px;
+  border-radius: 9px;
+  display: none;
+  z-index: 10;
+}
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  z-index: 5;
+}
+.modal-backdrop.show { display: flex; }
+.modal {
+  background: #151515;
+  border: 1px solid var(--gold);
+  padding: 27px;
+  border-radius: 15px;
+  width: min(430px, 100%);
+}
+.modal h2 { margin-top: 0; color: var(--gold2); }
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.modal-actions button { flex: 1; }
+.footer {
+  color: #666;
+  font-size: 12px;
+  margin-top: 55px;
+  text-align: center;
+}
+@media(max-width: 760px) {
+  .sidebar { width: 75px; padding: 20px 8px; }
+  .logo { font-size: 17px; margin: 8px 0 35px; text-align: center; }
+  .logo span, .menu-title, .nav button .nav-label, .side-note { display: none; }
+  .nav button { text-align: center; padding: 13px 3px; font-size: 20px; }
+  main { padding: 20px 15px 40px; }
+  .hero { padding: 25px; min-height: 260px; }
+  .hero-symbol { display: none; }
+  .room-layout { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">♫ <span>Müzik Odam</span></div>
+    <div class="menu-title">MENÜ</div>
+    <nav class="nav">
+      <button class="active" data-page="home">⌂ <span class="nav-label">Ana Sayfa</span></button>
+      <button data-page="rooms">◈ <span class="nav-label">Odalarım</span></button>
+      <button data-page="favorites">♡ <span class="nav-label">Favoriler</span></button>
+      <button data-page="premium">♛ <span class="nav-label">Premium</span></button>
+    </nav>
+    <div class="side-note">Müziğini paylaş.<br>Arkadaşlarınla dinle.<br><br>MUZİK ODAM © 2026</div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <small>Bağımsız müzik paylaşım alanın</small>
+      <div class="user">♙ Misafir kullanıcı</div>
+    </header>
+
+    <section class="view active" id="home">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">MÜZİK BİRLİKTE GÜZEL</div>
+          <h1>Kendi odanı aç.<br><em>Ritmi paylaş.</em></h1>
+          <p>Arkadaşlarınla özel müzik odaları oluştur. Davet kodunu paylaş ve aynı listede buluş.</p>
+          <div class="actions">
+            <button class="button" data-open-create>＋ Oda oluştur</button>
+            <button class="button secondary" data-open-join>Davet koduyla katıl</button>
+          </div>
+        </div>
+        <div class="hero-symbol">♫</div>
+      </div>
+      <div class="section-head">
+        <h2>Odalarım</h2>
+        <span class="muted">Özel alanların</span>
+      </div>
+      <div class="room-grid" id="homeRooms"></div>
+    </section>
+
+    <section class="view" id="rooms">
+      <h1 class="page-title">Odalarım</h1>
+      <p class="page-description">Kendi odalarını oluştur veya davet koduyla katıl.</p>
+      <div class="actions">
+        <button class="button" data-open-create>＋ Yeni oda</button>
+        <button class="button secondary" data-open-join>Kodla katıl</button>
+      </div>
+      <div class="section-head"><h2>Tüm odalarım</h2></div>
+      <div class="room-grid" id="allRooms"></div>
+    </section>
+
+    <section class="view" id="favorites">
+      <h1 class="page-title">Favorilerim</h1>
+      <p class="page-description">Favorilerine eklediğin demo parçalar.</p>
+      <div class="panel" id="favoriteList">
+        Henüz favorin yok.
+      </div>
+    </section>
+
+    <section class="view" id="premium">
+      <div class="eyebrow">MÜZİĞİNİ YÜKSELT</div>
+      <h1 class="page-title">Premium <em>üyelik</em></h1>
+      <p class="page-description">Daha geniş paylaşım ve kişiselleştirme özellikleri.</p>
+      <div class="room-grid">
+        <div class="panel">
+          <h2>Ücretsiz</h2>
+          <h1>₺0</h1>
+          <p>Temel oda özellikleri</p>
+          <p>✓ Özel oda oluşturma</p>
+          <p>✓ Favoriler</p>
+          <p>✓ Davet kodu</p>
+        </div>
+        <div class="panel">
+          <h2 style="color:var(--gold)">♛ Premium</h2>
+          <h1>Özel</h1>
+          <p>Planlanan özellikler</p>
+          <p>✓ Sınırsız şarkı kuyruğu</p>
+          <p>✓ Premium profil rozeti</p>
+          <p>✓ Özel profil ve oda temaları</p>
+          <button class="button" onclick="notify('Premium üyelik henüz demo aşamasında.')">Yakında</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="roomDetail">
+      <button class="button secondary" id="backRooms">← Odalarıma dön</button>
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">ÖZEL MÜZİK ODASI</div>
+          <h1 class="page-title" id="detailTitle">Oda</h1>
+          <p class="muted" id="detailMeta"></p>
+        </div>
+        <button class="button" id="copyCode">Davet kodunu kopyala</button>
+      </div>
+      <div class="room-layout">
+        <div class="panel">
+          <h2>♫ Ortak şarkı kuyruğu</h2>
+          <p class="muted" id="queueLimit"></p>
+          <div id="queueList"></div>
+          <div class="form-row">
+            <label for="trackName">Kuyruğa parça ekle</label>
+            <input id="trackName" placeholder="Parça adı yaz...">
+          </div>
+          <button class="button" id="addTrack">＋ Listeye ekle</button>
+          <p class="muted">Demo: Bu sürümde gerçek ses çalma henüz bağlı değil.</p>
+        </div>
+        <div class="panel">
+          <h2>Oda sohbeti</h2>
+          <div id="chatList"></div>
+          <div class="form-row">
+            <input id="chatText" placeholder="Bir mesaj yaz...">
+          </div>
+          <button class="button secondary" id="sendChat">Gönder</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Müzik Odam · Siyah & Altın · İlk demo sürümü
+    </footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="createModal">
+  <div class="modal">
+    <h2>Yeni oda oluştur</h2>
+    <div class="form-row">
+      <label for="newRoomName">Oda adı</label>
+      <input id="newRoomName" maxlength="32" placeholder="Örn. Gece Müzikleri">
+    </div>
+    <div class="form-row">
+      <label for="newCapacity">Oda kapasitesi</label>
+      <select id="newCapacity">
+        <option value="1">1 kişi</option>
+        <option value="2">2 kişi</option>
+        <option value="3">3 kişi</option>
+        <option value="4">4 kişi</option>
+        <option value="5">5 kişi</option>
+        <option value="6">6 kişi</option>
+        <option value="7">7 kişi</option>
+        <option value="8">8 kişi</option>
+        <option value="9">9 kişi</option>
+        <option value="10">10 kişi</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="button secondary" data-close>Vazgeç</button>
+      <button class="button" id="createRoom">Oluştur</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="joinModal">
+  <div class="modal">
+    <h2>Davet koduyla katıl</h2>
+    <div class="form-row">
+      <label for="joinCode">Oda kodu</label>
+      <input id="joinCode" maxlength="6" placeholder="Örn. A2B4CD">
+    </div>
+    <div class="modal-actions">
+      <button class="button secondary" data-close>Vazgeç</button>
+      <button class="button" id="joinRoom">Katıl</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = "muzikOdamDemoV1";
+let state = { rooms: [], favorites: [] };
+let currentRoomId = null;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (saved) state = { ...state, ...saved };
+} catch (error) {
+  console.log("Demo verileri yüklenemedi.");
+}
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(state));
+}
+
+function notify(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => toast.style.display = "none", 2600);
+}
+
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#039;"
+  })[char]);
+}
+
+function limitFor(capacity) {
+  return 10 + Number(capacity) * 5;
+}
+
+function makeCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 6; i++) {
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return code;
+}
+
+function showPage(page) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b => {
+    b.classList.toggle("active", b.dataset.page === page);
+  });
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+function roomCard(room) {
+  return `
+    <article class="room-card">
+      <div class="eyebrow">♛ ÖZEL ODA</div>
+      <h3>${escapeHTML(room.name)}</h3>
+      <p>${room.capacity} kişilik oda</p>
+      <p class="code">KOD: ${room.code}</p>
+      <p>${room.queue.length} / ${limitFor(room.capacity)} parça</p>
+      <button class="button" data-room="${room.id}">Odayı aç →</button>
+    </article>`;
+}
+
+function renderRooms() {
+  const html = state.rooms.length
+    ? state.rooms.map(roomCard).join("")
+    : '<div class="empty">Henüz odan yok.<br>İlk odanı oluşturmak için yukarıdaki butona bas!</div>';
+  document.getElementById("homeRooms").innerHTML = html;
+  document.getElementById("allRooms").innerHTML = html;
+}
+
+function openRoom(id) {
+  const room = state.rooms.find(r => r.id === id);
+  if (!room) return;
+  currentRoomId = id;
+  document.getElementById("detailTitle").textContent = room.name;
+  document.getElementById("detailMeta").textContent =
+    `${room.capacity} kişilik · Davet kodu: ${room.code}`;
+  document.getElementById("queueLimit").textContent =
+    `Şarkı kuyruğu: ${room.queue.length} / ${limitFor(room.capacity)}`;
+  document.getElementById("queueList").innerHTML = room.queue.length
+    ? room.queue.map((track, index) => `
+      <div class="track">
+        <span class="track-icon">♫</span>
+        <div class="track-info">${escapeHTML(track.title)}
+          <small>Liste sırası: ${index + 1}</small>
+        </div>
+        <button data-fav="${escapeHTML(track.title)}">♡</button>
+      </div>`).join("")
+    : '<div class="empty">Bu odanın listesi henüz boş.</div>';
+
+  document.getElementById("chatList").innerHTML = room.chat.length
+    ? room.chat.map(msg => `<div class="chat-message"><b>${escapeHTML(msg.user)}:</b> ${escapeHTML(msg.text)}</div>`).join("")
+    : '<p class="muted">Henüz mesaj yok.</p>';
+
+  showPage("roomDetail");
+}
+
+document.addEventListener("click", event => {
+  const roomButton = event.target.closest("[data-room]");
+  if (roomButton) openRoom(roomButton.dataset.room);
+
+  const favButton = event.target.closest("[data-fav]");
+  if (favButton) {
+    const title = favButton.dataset.fav;
+    if (!state.favorites.includes(title)) {
+      state.favorites.push(title);
+      save();
+      renderFavorites();
+      notify("Favorilerine eklendi!");
+    } else {
+      notify("Bu parça zaten favorilerinde.");
+    }
+  }
+});
+
+function renderFavorites() {
+  const box = document.getElementById("favoriteList");
+  box.innerHTML = state.favorites.length
+    ? state.favorites.map(title => `
+      <div class="track">
+        <span class="track-icon">♫</span>
+        <div class="track-info">${escapeHTML(title)}<small>Favori parça</small></div>
+      </div>`).join("")
+    : "Henüz favorin yok.";
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add("show");
+}
+function closeModals() {
+  document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("show"));
+}
+
+document.querySelectorAll("[data-open-create]").forEach(b =>
+  b.addEventListener("click", () => openModal("createModal"))
+);
+document.querySelectorAll("[data-open-join]").forEach(b =>
+  b.addEventListener("click", () => openModal("joinModal"))
+);
+document.querySelectorAll("[data-close]").forEach(b =>
+  b.addEventListener("click", closeModals)
+);
+
+document.getElementById("createRoom").addEventListener("click", () => {
+  const name = document.getElementById("newRoomName").value.trim();
+  const capacity = Number(document.getElementById("newCapacity").value);
+  if (!name) {
+    notify("Önce oda adına karar ver!");
+    return;
+  }
+  let code = makeCode();
+  while (state.rooms.some(r => r.code === code)) code = makeCode();
+
+  const room = {
+    id: String(Date.now()),
+    name,
+    capacity,
+    code,
+    queue: [],
+    chat: []
+  };
+  state.rooms.push(room);
+  save();
+  renderRooms();
+  closeModals();
+  document.getElementById("newRoomName").value = "";
+  openRoom(room.id);
+  notify("Odan oluşturuldu! Davet kodun: " + code);
+});
+
+document.getElementById("joinRoom").addEventListener("click", () => {
+  const code = document.getElementById("joinCode").value.trim().toUpperCase();
+  const room = state.rooms.find(r => r.code === code);
+  if (!room) {
+    notify("Bu demo tarayıcısında böyle bir oda bulunamadı.");
+    return;
+  }
+  closeModals();
+  openRoom(room.id);
+});
+
+document.getElementById("backRooms").addEventListener("click", () => showPage("rooms"));
+
+document.getElementById("copyCode").addEventListener("click", async () => {
+  const room = state.rooms.find(r => r.id === currentRoomId);
+  if (!room) return;
+  try {
+    await navigator.clipboard.writeText(room.code);
+    notify("Davet kodu kopyalandı: " + room.code);
+  } catch {
+    notify("Davet kodun: " + room.code);
+  }
+});
+
+document.getElementById("addTrack").addEventListener("click", () => {
+  const room = state.rooms.find(r => r.id === currentRoomId);
+  const input = document.getElementById("trackName");
+  const title = input.value.trim();
+  if (!room || !title) {
+    notify("Önce bir parça adı yaz.");
+    return;
+  }
+  if (room.queue.length >= limitFor(room.capacity)) {
+    notify("Bu odanın şarkı listesi doldu.");
+    return;
+  }
+  room.queue.push({ title });
+  input.value = "";
+  save();
+  openRoom(room.id);
+  notify("Parça listeye eklendi.");
+});
+
+document.getElementById("sendChat").addEventListener("click", () => {
+  const room = state.rooms.find(r => r.id === currentRoomId);
+  const input = document.getElementById("chatText");
+  const text = input.value.trim();
+  if (!room || !text) return;
+  room.chat.push({ user: "Sen", text });
+  input.value = "";
+  save();
+  openRoom(room.id);
+});
+
+document.getElementById("chatText").addEventListener("keydown", event => {
+  if (event.key === "Enter") document.getElementById("sendChat").click();
+});
+
+renderRooms();
+renderFavorites();
+</script>
+</body>
+</html>
