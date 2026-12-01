@@ -1,1 +1,1 @@
-# müzk odam
+# müzik odam
