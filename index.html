@@ -1,143 +1,265 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="Müzik Odam — Arkadaşlarınla özel müzik odaları oluştur.">
-  <title>Müzik Odam — Ritmi paylaş</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Müzik Odam</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:#f5f1e8;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #44351b}
+.logo{font-size:25px;font-weight:bold;color:#e8bd58}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none}
+nav a:hover{color:#e8bd58}
+.hero{text-align:center;padding:65px 20px;background:radial-gradient(ellipse at top,#38270d,#090909 70%)}
+.hero h1{font-size:clamp(35px,7vw,62px);margin-bottom:15px}
+.gold{color:#e8bd58}
+.hero p{color:#aaa;line-height:1.6;margin-bottom:22px}
+button{background:#d9ad48;color:#111;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#f0ca70}
+main{max-width:1100px;margin:auto;padding:30px 20px}
+h2{margin-bottom:20px}
+section{margin-bottom:45px}
+.searchbox{display:flex;gap:10px;flex-wrap:wrap}
+input,select{padding:14px;background:#171717;color:white;border:1px solid #594522;border-radius:8px;width:100%}
+.searchbox input{flex:1;min-width:200px}
+.rooms,.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.room,.feature,.song{background:#151515;border:1px solid #45351a;border-radius:12px;padding:20px}
+.room h3,.feature h3,.song h3{color:#e8bd58;margin-bottom:10px}
+.room p,.feature p,.song p{color:#aaa;margin:10px 0}
+.outline{background:transparent;color:#e8bd58;border:1px solid #b58b36}
+.song{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.song button{padding:9px 12px}
+.create{padding:25px;background:#17140e;border:1px solid #b58b36;border-radius:13px}
+.create input,.create select{margin-bottom:12px}
+#message,#searchMessage{color:#e8bd58;margin-top:12px}
+footer{text-align:center;color:#777;padding:30px;border-top:1px solid #302510}
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#home" aria-label="Müzik Odam ana sayfa">
-        <span class="brand-mark">♫</span><span>MÜZİK <b>ODAM</b></span>
-      </a>
-      <div class="side-label">MENÜ</div>
-      <nav class="main-nav" aria-label="Ana menü">
-        <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span>Ana sayfa</button>
-        <button class="nav-link" data-view="rooms"><span class="nav-icon">◈</span>Odalarım</button>
-        <button class="nav-link" data-view="favorites"><span class="nav-icon">♡</span>Favoriler</button>
-        <button class="nav-link" data-view="friends"><span class="nav-icon">♧</span>Arkadaşlar</button>
-        <button class="nav-link" data-view="premium"><span class="nav-icon">♛</span>Premium</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="demo-note"><span class="status-dot"></span> İlk sürüm · Demo</div>
-        <div class="sidebar-profile">
-          <span class="avatar">M</span>
-          <span><b>Misafir</b><small>Ücretsiz üyelik</small></span>
-        </div>
-      </div>
-    </aside>
 
-    <main class="main-content">
-      <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark">♫</span> Müzik <b>Odam</b></div>
-        <div class="breadcrumb"><span>Müzik Odam</span><span class="slash">/</span><strong id="pageCrumb">Ana sayfa</strong></div>
-        <div class="top-actions">
-          <button class="icon-button" id="notificationButton" aria-label="Bildirimler" title="Bildirimler">♧<i></i></button>
-          <div class="user-chip"><span class="avatar avatar-small">M</span><span>Misafir</span></div>
-        </div>
-      </header>
+<header>
+<div class="logo">♫ MÜZİK ODAM</div>
+<nav>
+<a href="#anasayfa">Ana Sayfa</a>
+<a href="#arama">Müzik Ara</a>
+<a href="#odalar">Odalar</a>
+<a href="#favoriler">Favoriler</a>
+<a href="#premium">Premium</a>
+</nav>
+</header>
 
-      <section class="view active" id="view-home">
-        <section class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-line"></span> MÜZİK BİRLİKTE GÜZEL</div>
-            <h1>Kendi odanı aç.<br><em>Ritmi paylaş.</em></h1>
-            <p>Arkadaşlarınla özel bir müzik alanı oluştur. Davet kodunu paylaş, sıradaki parçaları birlikte seçin.</p>
-            <div class="hero-actions">
-              <button class="button button-gold" data-open-create>＋ Oda oluştur</button>
-              <button class="button button-outline" data-open-join>Davet koduyla katıl <span>→</span></button>
-            </div>
-            <div class="hero-foot"><span>✦</span> 1–10 kişilik özel odalar <span class="foot-dot">•</span> Davet ile katılım</div>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="art-glow"></div><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
-            <div class="art-disc"><span>♫</span></div><div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✧</div>
-            <div class="art-caption"><span>01 — 10</span><small>kişilik özel odalar</small></div>
-          </div>
-        </section>
+<div class="hero" id="anasayfa">
+<h1>Müziğin <span class="gold">Ortak Noktası</span></h1>
+<p>Arkadaşlarınla buluş, şarkıları keşfet ve kendi müzik odanı oluştur.</p>
+<button onclick="document.getElementById('arama').scrollIntoView({behavior:'smooth'})">Müzik Keşfet</button>
+</div>
 
-        <div class="section-heading">
-          <div><div class="eyebrow muted-eyebrow">KENDİ KÖŞEN</div><h2>Odaların</h2></div>
-          <button class="text-button" data-view="rooms">Tüm odalar <span>→</span></button>
-        </div>
-        <div class="room-grid" id="homeRooms"></div>
+<main>
 
-        <div class="section-heading songs-heading">
-          <div><div class="eyebrow muted-eyebrow">MÜZİK ODAM HAKKINDA</div><h2>Birlikte dinlemenin yeni yolu</h2></div>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card"><span class="feature-icon">♙</span><h3>Özel alanın</h3><p>Odanı oluştur, kapasiteyi seç ve yalnızca davet ettiğin kişileri çağır.</p></article>
-          <article class="feature-card"><span class="feature-icon">♫</span><h3>Ortak liste</h3><p>Odadaki herkes sıradaki parçalar için fikir verebilsin.</p></article>
-          <article class="feature-card"><span class="feature-icon">♛</span><h3>Kendine göre</h3><p>Siyah ve altın görünümle sade, şık bir müzik alanı.</p></article>
-        </div>
-      </section>
+<section id="arama">
+<h2>🔎 Müzik Ara</h2>
+<div class="searchbox">
+<input id="searchInput" placeholder="Şarkı veya sanatçı adı yaz...">
+<button onclick="searchMusic()">Ara</button>
+</div>
+<p id="searchMessage"></p>
+<div id="results"></div>
+</section>
 
-      <section class="view" id="view-rooms">
-        <div class="page-heading"><div><div class="eyebrow muted-eyebrow">KENDİ ALANIN</div><h1>Odalarım</h1><p>Bir oda oluştur veya davet koduyla katıl.</p></div><button class="button button-gold" data-open-create>＋ Oda oluştur</button></div>
-        <div class="room-grid room-grid-large" id="allRooms"></div>
-      </section>
+<section id="favoriler">
+<h2>❤️ Favori Şarkılarım</h2>
+<div id="favorites">
+<p style="color:#aaa">Henüz favori şarkın yok.</p>
+</div>
+</section>
 
-      <section class="view" id="view-favorites">
-        <div class="page-heading"><div><div class="eyebrow muted-eyebrow">KÜTÜPHANEN</div><h1>Favoriler</h1><p>Kaydettiğin demo parçalar burada görünür.</p></div></div>
-        <div class="track-list panel" id="favoriteList"></div>
-      </section>
+<section id="odalar">
+<h2>♫ Keşfedilen Odalar</h2>
+<div class="rooms" id="roomList">
+<div class="room">
+<h3>Gece Vibes 🌙</h3>
+<p>3 / 5 kişi</p>
+<button class="outline" onclick="joinRoom('Gece Vibes')">Odaya Katıl</button>
+</div>
+<div class="room">
+<h3>Altın Saatler ✨</h3>
+<p>2 / 4 kişi</p>
+<button class="outline" onclick="joinRoom('Altın Saatler')">Odaya Katıl</button>
+</div>
+</div>
+</section>
 
-      <section class="view" id="view-friends">
-        <div class="page-heading"><div><div class="eyebrow muted-eyebrow">BİRLİKTE DİNLE</div><h1>Arkadaşlar</h1><p>Arkadaşlık ve davet sistemi sonraki sürümde çevrim içi olarak eklenecek.</p></div></div>
-        <div class="feature-card wide-card"><span class="feature-icon">♧</span><h3>Arkadaşlarınla buluş</h3><p>Bu ilk sürümde oda kodunu arkadaşınla paylaşabilirsin. Gerçek arkadaş listesi, çevrim içi durum ve bildirimler için sunucu bağlantısı sonraki aşamada kurulacak.</p><button class="button button-outline" data-open-create>Bir oda oluştur</button></div>
-      </section>
+<section class="create" id="olustur">
+<h2>＋ Kendi Odanı Oluştur</h2>
+<input id="roomName" placeholder="Oda ismi yaz...">
+<select id="capacity">
+<option value="1">1 kişi</option>
+<option value="2">2 kişi</option>
+<option value="3">3 kişi</option>
+<option value="4">4 kişi</option>
+<option value="5">5 kişi</option>
+<option value="6">6 kişi</option>
+<option value="7">7 kişi</option>
+<option value="8">8 kişi</option>
+<option value="9">9 kişi</option>
+<option value="10">10 kişi</option>
+</select>
+<button onclick="createRoom()">Odayı Oluştur</button>
+<p id="message"></p>
+</section>
 
-      <section class="view" id="view-premium">
-        <div class="premium-hero">
-          <div class="eyebrow"><span class="eyebrow-line"></span> MÜZİK KEYFİNİ YÜKSELT</div>
-          <h1>Daha fazlası,<br><em>daha özgür.</em></h1>
-          <p>Müzik Odam Premium için planlanan özellikleri keşfet. Bu ekranda gerçek ödeme alınmaz.</p>
-        </div>
-        <div class="plans">
-          <article class="plan-card"><span class="plan-kicker">BAŞLANGIÇ</span><h2>Ücretsiz</h2><p class="plan-price">₺0 <small>/ her zaman</small></p><ul><li>✓ Özel oda oluşturma</li><li>✓ 1–10 kişilik oda seçimi</li><li>✓ Kapasiteye göre şarkı limiti</li><li>✓ Favoriler</li></ul><span class="plan-status">Şu anki demo planı</span></article>
-          <article class="plan-card featured-plan"><span class="plan-kicker">✦ DAHA FAZLA PAYLAŞ</span><h2>Premium</h2><p class="plan-price">Yakında</p><ul><li>✓ Sınırsız şarkı kuyruğu</li><li>✓ Altın Premium rozeti</li><li>✓ Özel oda temaları</li><li>✓ Profil efektleri ve kapaklar</li></ul><button class="button button-gold full-width" id="premiumButton">Yakında</button><small class="plan-note">Premium üyelik henüz etkin değil.</small></article>
-        </div>
-      </section>
+<section>
+<h2>✨ Özellikler</h2>
+<div class="features">
+<div class="feature"><h3>🎧 Birlikte Dinle</h3><p>Arkadaşlarınla aynı müzik odasında buluş.</p></div>
+<div class="feature"><h3>👥 Arkadaş Daveti</h3><p>Özel odalarına arkadaşlarını davet et.</p></div>
+<div class="feature"><h3>❤️ Favoriler</h3><p>Sevdiğin şarkıları kaydet.</p></div>
+<div class="feature"><h3>👤 Profil</h3><p>Kendi müzik profilini oluştur.</p></div>
+</div>
+</section>
 
-      <section class="view" id="view-room-detail">
-        <div class="room-detail-top"><button class="text-button" data-view="rooms">← Odalara dön</button><span class="room-code-label">ODA KODU <b id="detailCode">—</b></span></div>
-        <div class="room-detail-grid">
-          <div class="room-main-column">
-            <div class="detail-cover"><div class="cover-orbit"></div><span>♫</span><small>PAYLAŞILAN ODA</small></div>
-            <div class="detail-title-row"><div><div class="eyebrow">ŞU ANKİ ODA</div><h1 id="detailTitle">Oda adı</h1><p class="muted" id="detailMembers"></p></div><button class="button button-outline" id="inviteButton">↗ Davet kodunu kopyala</button></div>
-            <div class="panel queue-panel"><div class="panel-heading"><div><div class="eyebrow muted-eyebrow">SIRADAKİLER</div><h2>Ortak şarkı listesi</h2></div><span class="muted small" id="queueLimit">0 / 0 parça</span></div><div id="queueList"></div><div class="add-track-row"><input id="trackInput" type="text" maxlength="80" placeholder="Parça adını yaz..." aria-label="Parça adı"><button class="button button-gold" id="addTrackButton">Ekle</button></div><p class="small muted demo-disclaimer">Demo liste: Bu sürümde gerçek ses dosyası çalınmaz.</p></div>
-          </div>
-          <aside class="chat-card panel"><div class="chat-heading"><div><b>Oda notları</b><small>Bu cihazdaki demo alanı</small></div><span class="chat-status">●</span></div><div class="chat-messages" id="chatMessages"><p class="muted small">Buraya odan için not bırakabilirsin. Canlı sohbet sonraki sürümde eklenecek.</p></div><form class="chat-form" id="chatForm"><input id="chatInput" maxlength="160" placeholder="Bir not yaz..." aria-label="Oda notu"><button aria-label="Not ekle">↑</button></form></aside>
-        </div>
-      </section>
+<section class="create" id="premium">
+<h2 class="gold">♛ Müzik Odam Premium</h2>
+<p style="color:#aaa;margin-bottom:15px">Özel profil görünümleri, oda temaları ve daha fazla kişiselleştirme.</p>
+<button onclick="alert('Premium sistemi sonraki aşamada hazırlanacak!')">Premium'u Keşfet</button>
+</section>
 
-      <footer class="footer"><span>© 2026 Müzik Odam</span><span>Ritmi paylaş.</span><span class="footer-badge">SİYAH & ALTIN</span></footer>
-    </main>
-  </div>
+</main>
 
-  <nav class="mobile-nav" aria-label="Mobil menü">
-    <button class="active" data-view="home"><span>⌂</span>Ana sayfa</button><button data-view="rooms"><span>◈</span>Odalar</button><button data-view="favorites"><span>♡</span>Favoriler</button><button data-view="premium"><span>♛</span>Premium</button>
-  </nav>
+<footer>♫ Müzik Odam — Müziği birlikte yaşa. © 2026</footer>
 
-  <div class="modal-backdrop" id="createModal" aria-hidden="true">
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
-      <button class="modal-close" data-close aria-label="Pencereyi kapat">×</button><div class="eyebrow">MÜZİK ODAM</div><h2 id="createTitle">Yeni oda oluştur</h2><p class="modal-description">Odanın adını ve kaç kişilik olacağını seç.</p>
-      <form id="roomForm"><label for="roomName">Oda adı</label><input id="roomName" maxlength="32" placeholder="Örn. Gece yolculuğu" required><label for="roomCapacity">Oda kapasitesi</label><select id="roomCapacity"><option value="1">1 kişi</option><option value="2">2 kişi</option><option value="3">3 kişi</option><option value="4">4 kişi</option><option value="5" selected>5 kişi</option><option value="6">6 kişi</option><option value="7">7 kişi</option><option value="8">8 kişi</option><option value="9">9 kişi</option><option value="10">10 kişi</option></select><div class="capacity-hint" id="capacityHint">Bu odada en fazla 35 parça listelenebilir.</div><button class="button button-gold full-width modal-submit" type="submit">Odamı oluştur <span>→</span></button></form>
-    </section>
-  </div>
+<script>
+let favorites=[];
 
-  <div class="modal-backdrop" id="joinModal" aria-hidden="true">
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="joinTitle"><button class="modal-close" data-close aria-label="Pencereyi kapat">×</button><div class="eyebrow">DAVETLİ OLARAK KATIL</div><h2 id="joinTitle">Davet kodunu gir</h2><p class="modal-description">Bu demo yalnızca aynı tarayıcıda oluşturulan odaları bulabilir.</p><form id="joinForm"><label for="joinCode">Oda kodu</label><input id="joinCode" maxlength="6" placeholder="Örn. A2B4CD" required><button class="button button-gold full-width modal-submit" type="submit">Odayı bul <span>→</span></button></form></section>
-  </div>
+async function searchMusic(){
+ const query=document.getElementById('searchInput').value.trim();
+ const results=document.getElementById('results');
+ const message=document.getElementById('searchMessage');
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+ if(!query){message.textContent='Önce şarkı veya sanatçı adı yaz!';return;}
+
+ message.textContent='Şarkılar aranıyor...';
+ results.innerHTML='';
+
+ try{
+  const url='https://itunes.apple.com/search?term='+encodeURIComponent(query)+'&entity=song&limit=15';
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('Arama yapılamadı');
+  const data=await response.json();
+
+  if(!data.results.length){
+   message.textContent='Sonuç bulunamadı. Başka bir şey dene.';
+   return;
+  }
+
+  message.textContent=data.resultCount+' sonuç bulundu.';
+
+  data.results.forEach(song=>{
+   const card=document.createElement('div');
+   card.className='song';
+
+   const info=document.createElement('div');
+   const title=document.createElement('h3');
+   title.textContent=song.trackName;
+   const artist=document.createElement('p');
+   artist.textContent=song.artistName;
+   info.append(title,artist);
+
+   const actions=document.createElement('div');
+   const play=document.createElement('button');
+   play.textContent='▶';
+   play.title='Önizlemeyi çal';
+   play.onclick=()=>playPreview(song.previewUrl,song.trackName);
+
+   const fav=document.createElement('button');
+   fav.className='outline';
+   fav.textContent='♡';
+   fav.style.marginLeft='6px';
+   fav.onclick=()=>addFavorite(song);
+
+   actions.append(play,fav);
+   card.append(info,actions);
+   results.append(card);
+  });
+ }catch(error){
+  message.textContent='Arama şu anda yapılamadı. İnternet bağlantını kontrol et.';
+ }
+}
+
+function playPreview(url,name){
+ if(!url){alert('Bu şarkı için önizleme bulunmuyor.');return;}
+ if(window.currentAudio)window.currentAudio.pause();
+ window.currentAudio=new Audio(url);
+ window.currentAudio.play().catch(()=>alert('Önizleme başlatılamadı.'));
+}
+
+function addFavorite(song){
+ if(favorites.some(item=>item.trackId===song.trackId)){
+  alert('Bu şarkı zaten favorilerinde!');
+  return;
+ }
+ favorites.push(song);
+ showFavorites();
+}
+
+function showFavorites(){
+ const box=document.getElementById('favorites');
+ box.innerHTML='';
+ if(!favorites.length){
+  box.textContent='Henüz favori şarkın yok.';
+  return;
+ }
+ favorites.forEach(song=>{
+  const item=document.createElement('div');
+  item.className='song';
+  const info=document.createElement('div');
+  const title=document.createElement('h3');
+  title.textContent=song.trackName;
+  const artist=document.createElement('p');
+  artist.textContent=song.artistName;
+  info.append(title,artist);
+  const remove=document.createElement('button');
+  remove.className='outline';
+  remove.textContent='Favoriden çıkar';
+  remove.onclick=()=>{
+   favorites=favorites.filter(x=>x.trackId!==song.trackId);
+   showFavorites();
+  };
+  item.append(info,remove);
+  box.append(item);
+ });
+}
+
+function createRoom(){
+ const name=document.getElementById('roomName').value.trim();
+ const capacity=document.getElementById('capacity').value;
+ const message=document.getElementById('message');
+
+ if(!name){message.textContent='Önce odana isim ver!';return;}
+
+ const card=document.createElement('div');
+ card.className='room';
+ const title=document.createElement('h3');
+ title.textContent=name;
+ const people=document.createElement('p');
+ people.textContent='1 / '+capacity+' kişi';
+ const join=document.createElement('button');
+ join.className='outline';
+ join.textContent='Odaya Katıl';
+ join.onclick=()=>joinRoom(name);
+ card.append(title,people,join);
+ document.getElementById('roomList').prepend(card);
+
+ message.textContent='Odan oluşturuldu!';
+ document.getElementById('roomName').value='';
+}
+
+function joinRoom(name){
+ alert(name+' odasını seçtin! Gerçek oda bağlantısı sonraki aşamada eklenecek.');
+}
+</script>
 </body>
 </html>
